@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do App</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, serif;
+      background: #f0ede8;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 48px 16px;
+    }
+
+    .container { width: 100%; max-width: 520px; }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: normal;
+      color: #1a1a1a;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #888;
+      font-family: monospace;
+      margin-bottom: 28px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-family: Georgia, serif;
+      border: 2px solid #ccc;
+      border-radius: 4px;
+      background: #fff;
+      color: #1a1a1a;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus { border-color: #c0392b; }
+
+    button#add-btn {
+      padding: 10px 18px;
+      background: #c0392b;
+      color: #fff;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button#add-btn:hover { background: #a93226; }
+
+    .stats {
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: #aaa;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    ul#todo-list { list-style: none; }
+
+    ul#todo-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #e0dbd4;
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      transition: opacity 0.2s;
+    }
+
+    ul#todo-list li.done { opacity: 0.5; }
+
+    ul#todo-list li input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #c0392b;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    ul#todo-list li span.task-text {
+      flex: 1;
+      font-size: 1rem;
+      color: #1a1a1a;
+      word-break: break-word;
+    }
+
+    ul#todo-list li.done span.task-text {
+      text-decoration: line-through;
+      color: #999;
+    }
+
+    ul#todo-list li input.edit-input {
+      flex: 1;
+      padding: 4px 8px;
+      font-size: 1rem;
+      font-family: Georgia, serif;
+      border: 2px solid #c0392b;
+      border-radius: 4px;
+      outline: none;
+      color: #1a1a1a;
+    }
+
+    .btn-edit, .btn-save, .btn-cancel, .btn-delete {
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-family: monospace;
+      padding: 4px 8px;
+      transition: all 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-edit   { color: #888; border-color: #ddd; }
+    .btn-edit:hover { color: #333; border-color: #aaa; }
+
+    .btn-save   { color: #27ae60; border-color: #27ae60; }
+    .btn-save:hover { background: #27ae60; color: #fff; }
+
+    .btn-cancel { color: #aaa; border-color: #ddd; }
+    .btn-cancel:hover { color: #333; border-color: #aaa; }
+
+    .btn-delete { color: #c0392b; border-color: #e8b5b0; }
+    .btn-delete:hover { background: #c0392b; color: #fff; }
+
+    .empty {
+      text-align: center;
+      color: #bbb;
+      font-size: 0.95rem;
+      padding: 32px 0;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>To-Do</h1>
+    <p class="subtitle">keep it simple. get it done.</p>
+
+    <div class="input-row">
+      <input type="text" id="todo-input" placeholder="Add a new task…" maxlength="120" />
+      <button id="add-btn" title="Add task">+</button>
+    </div>
+
+    <p class="stats" id="stats"></p>
+    <ul id="todo-list"></ul>
+    <p class="empty" id="empty-msg">No tasks yet. Add one above.</p>
+  </div>
+
+  <script>
+    // --- Data ---
+    let todos = [];       // Array of { id, text, done }
+    let nextId = 1;
+    let editingId = null; // Which item is currently being edited
+
+    // --- DOM refs ---
+    const input    = document.getElementById('todo-input');
+    const addBtn   = document.getElementById('add-btn');
+    const list     = document.getElementById('todo-list');
+    const stats    = document.getElementById('stats');
+    const emptyMsg = document.getElementById('empty-msg');
+
+    // --- Render ---
+    function render() {
+      list.innerHTML = '';
+
+      const total = todos.length;
+      const done  = todos.filter(t => t.done).length;
+
+      emptyMsg.style.display = total === 0 ? 'block' : 'none';
+      stats.textContent = total > 0 ? `${done} / ${total} completed` : '';
+
+      todos.forEach(todo => {
+        const li = document.createElement('li');
+        if (todo.done) li.classList.add('done');
+
+        // Checkbox
+        const cb = document.createElement('input');
+        cb.type    = 'checkbox';
+        cb.checked = todo.done;
+        cb.addEventListener('change', () => toggleTodo(todo.id));
+        li.appendChild(cb);
+
+        if (editingId === todo.id) {
+          // --- Edit mode ---
+          const editInput = document.createElement('input');
+          editInput.type      = 'text';
+          editInput.className = 'edit-input';
+          editInput.value     = todo.text;
+          editInput.maxLength = 120;
+          editInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter')  saveEdit(todo.id, editInput.value);
+            if (e.key === 'Escape') cancelEdit();
+          });
+
+          const saveBtn = document.createElement('button');
+          saveBtn.className   = 'btn-save';
+          saveBtn.textContent = 'Save';
+          saveBtn.addEventListener('click', () => saveEdit(todo.id, editInput.value));
+
+          const cancelBtn = document.createElement('button');
+          cancelBtn.className   = 'btn-cancel';
+          cancelBtn.textContent = 'Cancel';
+          cancelBtn.addEventListener('click', cancelEdit);
+
+          li.appendChild(editInput);
+          li.appendChild(saveBtn);
+          li.appendChild(cancelBtn);
+
+          requestAnimationFrame(() => editInput.focus());
+
+        } else {
+          // --- View mode ---
+          const span = document.createElement('span');
+          span.className   = 'task-text';
+          span.textContent = todo.text;
+
+          const editBtn = document.createElement('button');
+          editBtn.className   = 'btn-edit';
+          editBtn.textContent = 'Edit';
+          editBtn.addEventListener('click', () => startEdit(todo.id));
+
+          const delBtn = document.createElement('button');
+          delBtn.className   = 'btn-delete';
+          delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', () => deleteTodo(todo.id));
+
+          li.appendChild(span);
+          li.appendChild(editBtn);
+          li.appendChild(delBtn);
+        }
+
+        list.appendChild(li);
+      });
+    }
+
+    // --- Actions ---
+    function addTodo() {
+      const text = input.value.trim();
+      if (!text) return;
+      todos.push({ id: nextId++, text, done: false });
+      input.value = '';
+      editingId = null;
+      render();
+      input.focus();
+    }
+
+    function toggleTodo(id) {
+      todos = todos.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      render();
+    }
+
+    function deleteTodo(id) {
+      todos = todos.filter(t => t.id !== id);
+      if (editingId === id) editingId = null;
+      render();
+    }
+
+    function startEdit(id) {
+      editingId = id;
+      render();
+    }
+
+    function saveEdit(id, newText) {
+      const text = newText.trim();
+      if (!text) return;
+      todos = todos.map(t => t.id === id ? { ...t, text } : t);
+      editingId = null;
+      render();
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      render();
+    }
+
+    // --- Events ---
+    addBtn.addEventListener('click', addTodo);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') addTodo();
+    });
+
+    // --- Init ---
+    render();
+  </script>
+</body>
+</html>

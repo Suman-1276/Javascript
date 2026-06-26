@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Login</title>
+</head>
+<body>
+
+<script>
+let empno = prompt("Enter Employee Number:");
+let empname = prompt("Enter Employee Name:");
+let timing = parseFloat(prompt("Enter Time (e.g. 10.30, 18.00, 21.00):"));
+
+let msg;
+
+if (timing >= 5 && timing < 12) {
+    msg = "Good Morning";
+}
+else if (timing >= 12 && timing < 18) {
+    msg = "Good Evening";
+}
+else {
+    msg = "Good Night";
+}
+
+document.write("Emp No = " + empno + "<br>");
+document.write("Emp Name = " + empname + "<br>");
+document.write("Timing = " + timing + "<br><br>");
+document.write("Hello " + empname + ", " + msg);
+</script>
+
+</body>
+</html>

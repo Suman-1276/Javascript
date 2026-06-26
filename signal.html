@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traffic Signal</title>
+
+  <style>
+    body{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f4f4f4;
+    }
+    .signal{
+      background-color: black;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    .box{
+      height: 100px;
+      width: 100px;
+      border-radius: 50%;
+      background-color: gray;
+      margin: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signal">
+    <div class="box" id="red"></div>
+    <div class="box" id="orange"></div>
+    <div class="box" id="green"></div>
+  </div>
+
+  <script>
+    let red = document.getElementById("red");
+    let orange = document.getElementById("orange");
+    let green = document.getElementById("green");
+
+    function resetLights() {
+      red.style.backgroundColor = "gray";
+      orange.style.backgroundColor = "gray";
+      green.style.backgroundColor = "gray";
+    }
+
+    let current = 0;
+
+    setInterval(() => {
+      resetLights();
+
+      if (current === 0) {
+        red.style.backgroundColor = "red";
+      } 
+      else if (current === 1) {
+        orange.style.backgroundColor = "orange";
+      } 
+      else {
+        green.style.backgroundColor = "green";
+      }
+
+      current = (current + 1) % 3;
+    }, 2000);
+  </script>
+
+</body>
+</html>

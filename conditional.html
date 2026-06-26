@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1> Online shopping Discount </h1>
+  <script>
+    
+    bill=Number(prompt("Enter your amount"));
+  
+    if(bill>=5000){
+      document.write("Discount is 20%="+ (bill*20/100));
+    }
+    else if(bill>=3000){
+      document.write("Discount is 10%=" +(bill*10/100));
+    }
+    else if(bill>=1000){
+      document.write("Discount is 5%" +(bill*5/100));
+    }
+    else{
+      document.write("No Discount");
+    }
+    </script>
+</body>
+</html>

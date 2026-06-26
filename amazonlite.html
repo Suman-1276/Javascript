@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+  <h1> Amazon</h1>
+  <input type="text" name="" id="searchBar" placeholder="Search here...">
+  <div class="Productcontainer"></div>
+
+  <script>
+let container=document.getElementById("ProductContainer")
+let search=document.getElementById("SearchBar")
+
+let products = [
+      {
+        pname: "Watch",
+        cname: "Titan",
+        price: 4000,
+        img: "https://thewatchshop.in/cdn/shop/files/9947-Blk-A.jpg?v=1738318661"
+      },
+      {
+        pname: "Mobile",
+        cname: "Samsung",
+        price: 15000,
+        img: "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQCU2DejATn3bALUx1hzZ4bojDKlYalCatucwkbPuBFSqazDM8egl3Z3fu-h3dY4RR0dXxWx-VZouQFezgjU6ZlCe9qqH6l5dfK99QEyuvGG_1LjfpGmPmf0AGAmt3Gpss5P_uy_ZoB9A&usqp=CAc"
+      },
+      {
+        pname: "Laptop",
+        cname: "Dell",
+        price: 50000,
+        img: "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/13-laptop-platinum-right-render-fy25:VP4-1260x795?fmt=png-alpha"
+      },
+      {
+        pname: "Headphone",
+        cname: "Noise",
+        price: 2000,
+        img: "https://www.boat-lifestyle.com/cdn/shop/files/Artboard2_52206726-98d5-45a4-b521-f034ec83e7b6.png?v=1752729573"
+      },
+      {
+        pname: "TV",
+        cname: "Vise",
+        price: 13500,
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiOPMiTCuRF7sumM0kuyan2-Xh0Jr1AUYfng&s"
+      },{
+         pname: "Oven",
+        cname: "Borosil",
+        price: 13500,
+        img: "https://www.foodandwine.com/thmb/QGfy8Mosc8NTBph1zXKZDv-rVak=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/our-place-large-wonder-oven-tout-1efc844998b549cbb562c8461bc7aab1.jpg"
+      }
+    ];
+
+    function display (list){
+      container.innerHTML=""
+      
+
+      list.forEach(products => {
+        let div=document.createElement("div")
+        div.classList.add("products")
+        div.innerHTML=`<img scr='${products.img}'alt=''/> 
+        <h3> ${products.pname}</h3>
+        <p> ${products.cname}</p>
+        <p> <strong> ${products.price} </strong></p>
+        <button onclick=""> Buy Now </button>
+
+          container.appendChild(div)
+      });
+      }
+      document.addEventListener("input")
+display(products)
+
+ </script>
+
+</body>
+</html>

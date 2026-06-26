@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Checker</title>
+</head>
+<body>
+  <h1> Enter password</h1>
+    <script>
+        let pass=Number(prompt("Enter your password"))
+        if (pass.length < 8) {
+            console.log("Password must be at least 8 characters!");
+        }
+        if (/[0-9]/.test(pass)) {
+            console.log("OK");
+        } else {
+            console.log("Password must contain at least one number!");
+             
+        }
+        if (/[A-Z]/.test(pass)) {
+            console.log(" OK");
+        } else {
+            console.log("Password must contain at least one capital letter!");
+        }
+        if (/[#@$%&*!]/.test(pass)) {
+            console.log("OK");
+        } else {
+            console.log(" Password must contain at least one special character (#@$%&*!)");
+        }
+        if (pass.length >= 8 && /[0-9]/.test(pass) && /[A-Z]/.test(pass) && /[#@$%&*!]/.test(pass)) {
+                console.log("Strong Password!");
+     } else {
+            console.log("Weak Password!");
+        } 
+    </script>
+</body>
+</html>

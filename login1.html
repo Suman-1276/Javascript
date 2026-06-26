@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login Form</title>
+<style>
+  body { font-family: Arial, sans-serif; display: flex; justify-content: center; margin-top: 80px; }
+  .box { border: 1px solid #ccc; padding: 25px; border-radius: 8px; width: 280px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  input { width: 100%; padding: 8px; margin: 8px 0; box-sizing: border-box; }
+  button { width: 100%; padding: 9px; background: #2563eb; color: white; border: none; border-radius: 4px; cursor: pointer; }
+  button:hover { background: #1d4ed8; }
+  h2 { text-align: center; }
+  #recoverBox { display: none; }
+</style>
+</head>
+<body>
+
+<div class="box" id="loginBox">
+  <h2>Login</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="checkLogin()">Login</button>
+</div>
+
+<div class="box" id="recoverBox">
+  <h2>Login Unsuccessful</h2>
+  <p style="text-align:center;">Recover access using:</p>
+  <button onclick="showInput('phone')">Phone Number</button>
+  <button onclick="showInput('email')" style="margin-top:8px;">Email</button>
+
+  <div id="contactInputBox" style="display:none; margin-top:15px;">
+    <input type="text" id="contact" placeholder="">
+    <button onclick="sendOtp()">Send OTP</button>
+  </div>
+</div>
+
+<script>
+  function checkLogin() {
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+    if (username === 'admin' && password === 'admin@123') {
+      alert('Login Successful!');
+    } else {
+      document.getElementById('loginBox').style.display = 'none';
+      document.getElementById('recoverBox').style.display = 'block';
+    }
+  }
+
+  function showInput(type) {
+    const inputBox = document.getElementById('contactInputBox');
+    const contactField = document.getElementById('contact');
+    inputBox.style.display = 'block';
+    contactField.value = '';
+    if (type === 'phone') {
+      contactField.placeholder = 'Enter phone number';
+      contactField.type = 'tel';
+    } else {
+      contactField.placeholder = 'Enter email address';
+      contactField.type = 'email';
+    }
+  }
+
+  function sendOtp() {
+    const contact = document.getElementById('contact').value.trim();
+
+    if (contact === '') {
+      alert('Please enter a phone number or email.');
+      return;
+    }
+
+    const otp = Math.floor(1000 + Math.random() * 9000); // 4-digit OTP
+    alert('Your OTP is: ' + otp);
+    setTimeout(()=>alert(`OTP expired. Please request a new one.`),30000);
+  }
+</script>
+
+</body>
+</html>
